@@ -4,7 +4,6 @@ NS_ASSUME_NONNULL_BEGIN
 + (BOOL)canSetTyping;
 + (BOOL)typing;
 + (BOOL)useTyping:(BOOL)enabled;
-+ (NSInteger)aiAvailable;
 + (NSInteger)assistantEnabled;
 @end
 NS_ASSUME_NONNULL_END

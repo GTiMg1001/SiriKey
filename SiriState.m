@@ -5,8 +5,6 @@
 // selectors guarded and fail closed if macOS changes the preference bridge.
 @protocol SiriPreferences27
 + (id)sharedPreferences;
-+ (id)siriAvailability;
-- (BOOL)isLinwoodCapableIgnoringUserSetting;
 - (BOOL)isTypeToSiriEnabled;
 - (void)setTypeToSiriEnabled:(BOOL)x;
 - (BOOL)assistantIsEnabled;
@@ -44,16 +42,6 @@
     @try {
         id<SiriPreferences27, NSObject> obj = [self settings];
         if ([obj respondsToSelector:@selector(assistantIsEnabled)]) return [obj assistantIsEnabled];
-    } @catch (NSException *e) {}
-    return -1;
-}
-+ (NSInteger)aiAvailable {
-    @try {
-        Class<SiriPreferences27, NSObject> c = (Class)NSClassFromString(@"AFSystemAssistantExperienceStatusManager");
-        if ([c respondsToSelector:@selector(siriAvailability)]) {
-            id<SiriPreferences27, NSObject> current = [c siriAvailability];
-            if ([current respondsToSelector:@selector(isLinwoodCapableIgnoringUserSetting)]) return [current isLinwoodCapableIgnoringUserSetting];
-        }
     } @catch (NSException *e) {}
     return -1;
 }
